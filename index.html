@@ -51,14 +51,15 @@ function sendOrder(){
  const details=document.getElementById('details').value.trim();
  const method=document.getElementById('paymentMethod').value;
  const receipt=document.getElementById('receipt').files[0];
- if(!buyer){alert('Please enter your name first.');return}
- if(!receipt){alert('Please attach your payment receipt screenshot.');return}
+ if(!buyer){alert('Please enter your name first.');document.getElementById('buyer').focus();return}
+ if(!receipt){alert('Please attach your payment receipt screenshot.');document.getElementById('receipt').focus();return}
  if(receipt.size>5*1024*1024){alert('Receipt image must be 5MB or smaller.');return}
  const message='🛒 BLOX HAVEN ORDER\\nItem: '+selected+'\\nBuyer: '+buyer+'\\nPayment: '+method+'\\nDetails: '+(details||'None')+'\\n\\nI will attach my payment receipt screenshot here. Please verify my payment.';
  const telegramURL='https://t.me/BloxhavenAdmin_Team?text='+encodeURIComponent(message);
  const opened=window.open(telegramURL,'_blank');
- document.querySelector('.dialog').innerHTML='<div class="tag">BLOX HAVEN</div><h2 style="color:var(--gold)">Order Ready ✅</h2><p><strong>Item:</strong> '+escapeHTML(selected)+'</p><p>Telegram Admin chat ကိုဖွင့်ပေးထားပါတယ်။ အဲဒီ Chat ထဲမှာ ငွေလွှဲပြေစာ Screenshot ကို ကိုယ်တိုင် Attach လုပ်ပြီး <strong>Send</strong> နှိပ်ပေးပါ။</p><p class="note">Admin က ပြေစာနဲ့ ငွေလွှဲမှုကို စစ်ဆေးပြီးမှ Order Confirmed ဖြစ်ပါမယ်။ ဒီအဆင့်မှာ အော်ဒါကို အတည်မပြုရသေးပါ။</p><button class="btn" onclick="closeOrder()">DONE</button>';
- if(!opened){window.location.href=telegramURL}
+ if(!opened){alert('Telegram ကိုဖွင့်မရပါက အောက်ပါ Admin link ကိုနှိပ်ပါ: https://t.me/BloxhavenAdmin_Team');}
+ else{alert('Telegram Admin chat ဖွင့်ပြီးပါပြီ။ ပြေစာ Screenshot ကို ကိုယ်တိုင် Attach လုပ်ပြီး Send နှိပ်ပေးပါ။');}
+ closeOrder();
 }
 </script>
 </body>
