@@ -17,10 +17,14 @@ main{max-width:1100px;margin:auto;padding:40px 20px}.hero{text-align:center;padd
 footer{text-align:center;color:#777;border-top:1px solid #29231a;padding:25px;font-size:12px;margin-top:45px}
 @media(max-width:550px){.hero{padding-top:48px}.nav{padding:13px}.brand{font-size:18px}}
 .payment-box{margin:14px 0;padding:15px;border:1px solid var(--gold);border-radius:12px;background:#0d0d0d}.payment-box h3{margin:0 0 10px;color:var(--gold)}.payment-box select{width:100%;padding:12px;border-radius:8px;border:1px solid #51452f;background:#090909;color:white}.payment-detail{margin-top:12px;padding:12px;background:#191919;border-radius:8px;line-height:1.7}.payment-detail strong{color:var(--gold)}.payment-rules{font-size:12px;line-height:1.8;color:#d5cbb8;margin:12px 0}.copy-btn{margin-top:8px;padding:8px 12px;border:1px solid var(--gold);border-radius:7px;background:transparent;color:var(--gold);cursor:pointer}
-/* Mobile order modal scrolling fix */
-.modal{overflow-y:auto;align-items:flex-start;justify-content:center;-webkit-overflow-scrolling:touch}
+/* Stable mobile order form: allow typing and scrolling */
+.modal{overflow-y:auto;align-items:flex-start;justify-content:center;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
 .modal.show{display:flex}
-.dialog{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:auto 0}
+.dialog{position:relative;z-index:11;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:auto 0;touch-action:pan-y}
+.dialog input,.dialog select,.dialog textarea{position:relative;z-index:12;pointer-events:auto;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+#buyer,#details{display:block;min-height:46px;font-size:16px;line-height:1.4}
+#buyer:focus,#details:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+
 </style>
 <!-- BLOX HAVEN ORDER BUTTON FIX -->
 </head>
@@ -41,7 +45,7 @@ footer{text-align:center;color:#777;border-top:1px solid #29231a;padding:25px;fo
 <footer>© 2026 BLOX HAVEN · ROBLOX MARKETPLACE</footer>
 <div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeOrder()" aria-label="Close">×</button><div class="tag">NEW ORDER</div><h2 id="itemTitle">Order item</h2><label for="buyer">Your Roblox / Telegram name</label><input id="buyer" placeholder="Enter your name"><label for="details">Order details</label><input id="details" placeholder="Tell us what you need"><label for="receipt">Payment receipt screenshot</label><input id="receipt" type="file" accept="image/jpeg,image/png,image/webp" style="width:100%;padding:10px;border-radius:8px;border:1px solid #51452f;background:#090909;color:white"><div class="payment-box"><h3>PAYMENT 💸💸</h3><label for="paymentMethod">Choose payment method</label><select id="paymentMethod" onchange="updatePayment()"><option value="KBZ Pay">KBZ Pay</option><option value="AYA Pay">AYA Pay</option></select><div class="payment-detail"><div><strong id="paymentName">KBZ Pay</strong></div><div>Account: <strong>09961300007</strong></div><div>Name: <strong>Daw thirithone</strong></div><div id="paymentNote">KBZPay Note တွင် "shop" လို့ရေးပါခင်ဗျ။</div><button type="button" class="copy-btn" onclick="copyPayment()">COPY ACCOUNT NUMBER</button></div></div><div class="payment-rules">✅ KPay Note တွင် "shop" လို့ရေးပါခင်ဗျ။<br>✅ ပြေစာမပို့လျှင် ပစ္စည်းမရပါခင်ဗျ။<br>✅ ငွေလွှဲပြီး ပြေစာချက်ချင်းပို့ပါခင်ဗျ။<br>✅ ပြေစာဝါးနေခြင်း လက်မခံပါခင်ဗျ။<br>✅ Bill မှားထည့်လျှင် တာဝန်မယူပါဘူးဗျ။<br><strong>ကျေးဇူးပြုပြီး စည်းကမ်းချက်များ လိုက်နာပေးပါခင်ဗျ 🙏❤️</strong></div><p class="note">ငွေလွှဲပြီး ပြေစာ Screenshot ကိုရွေးပါ။ SUBMIT ORDER နှိပ်ပါက ပစ္စည်းအမည်၊ ဝယ်သူအမည်နှင့် ပြေစာကို Admin Telegram သို့ ပို့ပေးပါမည်။ Admin က ငွေလွှဲမှုစစ်ဆေးပြီးမှ Order Confirmed ဖြစ်ပါမည်။</p><div class="actions"><button class="btn" id="submitOrderBtn" onclick="sendOrder()">SUBMIT ORDER</button><button class="btn secondary" onclick="closeOrder()">CANCEL</button></div></div></div>
 <script>
-let selected='';function order(item){selected=item;document.getElementById('itemTitle').textContent='Order: '+item;updatePayment();document.getElementById('modal').classList.add('show')}
+let selected='';function order(item){selected=item;document.getElementById('itemTitle').textContent='Order: '+item;updatePayment();document.getElementById('modal').classList.add('show');setTimeout(()=>document.getElementById('buyer').focus({preventScroll:true}),120)}
 function updatePayment(){const method=document.getElementById('paymentMethod').value;document.getElementById('paymentName').textContent=method;document.getElementById('paymentNote').textContent=method==='KBZ Pay'?'KBZPay Note တွင် "shop" လို့ရေးပါခင်ဗျ။':'AYA Pay ဖြင့် ငွေလွှဲပေးပါခင်ဗျ။'}
 function copyPayment(){const n='09961300007';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(n).then(()=>alert('Account number copied!')).catch(()=>alert('Account number: '+n))}else{alert('Account number: '+n)}}
 function closeOrder(){document.getElementById('modal').classList.remove('show')}
