@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><title>BLOX HAVEN | Roblox Shop</title>
+<style>
+:root{--bg:#090909;--panel:#141414;--gold:#d6ad54;--muted:#aaa;--line:#302719}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3a2a10 0,transparent 48%),var(--bg);color:#f7f2e8;font-family:Inter,system-ui,Arial,sans-serif}
+header{position:sticky;top:0;background:#090909ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);z-index:5}
+.nav{max-width:1100px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:3px;color:var(--gold);font-size:21px}.brand small{display:block;font-size:9px;letter-spacing:4px;color:#b9aa8b;text-align:center}
+a{color:inherit;text-decoration:none}.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:#111;font-weight:800;padding:12px 18px;border-radius:9px;cursor:pointer}
+main{max-width:1100px;margin:auto;padding:40px 20px}.hero{text-align:center;padding:70px 10px 55px}.crest{width:78px;height:78px;border:2px solid var(--gold);border-radius:22px;display:grid;place-items:center;margin:0 auto 20px;color:var(--gold);font-weight:900;font-size:28px;box-shadow:0 0 35px #d6ad5425}.eyebrow{color:var(--gold);letter-spacing:4px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(38px,7vw,68px);margin:12px 0;letter-spacing:3px}.hero h1 span{color:var(--gold)}.hero p{color:var(--muted);max-width:570px;margin:0 auto 25px;line-height:1.7}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:25px 0 18px}.section-title h2{margin:0;font-size:24px}.section-title p{color:var(--muted);margin:0;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card{background:linear-gradient(145deg,#191919,#101010);border:1px solid var(--line);border-radius:15px;padding:20px}.tag{font-size:10px;color:var(--gold);letter-spacing:2px;font-weight:800}.card h3{margin:10px 0 6px}.card p{color:var(--muted);font-size:13px;min-height:38px;line-height:1.5}.price{font-size:19px;font-weight:800;color:var(--gold);margin:14px 0}.card button{width:100%}
+.panel{margin-top:32px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.panel h2{margin-top:0}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}.step{border-left:2px solid var(--gold);padding:5px 12px}.step b{display:block;margin-bottom:5px}.step span{font-size:13px;color:var(--muted)}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.dialog{width:min(480px,100%);background:#151515;border:1px solid var(--gold);border-radius:16px;padding:22px}.dialog h2{margin-top:0}.dialog label{display:block;margin:13px 0 6px;color:#d8c9a6;font-size:13px}.dialog input{width:100%;padding:12px;border-radius:8px;border:1px solid #51452f;background:#090909;color:white}.actions{display:flex;gap:10px;margin-top:18px}.secondary{background:transparent;color:#eee;border:1px solid #555}.note{color:#aaa;font-size:12px;line-height:1.6}.close{float:right;background:none;color:white;border:0;font-size:23px;cursor:pointer}
+footer{text-align:center;color:#777;border-top:1px solid #29231a;padding:25px;font-size:12px;margin-top:45px}
+@media(max-width:550px){.hero{padding-top:48px}.nav{padding:13px}.brand{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="brand" href="#">BLOX HAVEN<small>ROBLOX MARKET</small></a><a class="btn" href="#shop">SHOP NOW</a></div></header>
+<main>
+<section class="hero"><div class="crest">BH</div><div class="eyebrow">WELCOME TO THE HAVEN</div><h1>BLOX <span>HAVEN</span></h1><p>Your Roblox marketplace. Choose an item, contact the admin to confirm payment, then send your order details securely.</p><a class="btn" href="#shop">EXPLORE ITEMS</a></section>
+<section id="shop"><div class="section-title"><div><div class="tag">OUR COLLECTION</div><h2>Shop Items</h2></div><p>Prices and stock confirmed by admin</p></div>
+<div class="cards">
+<article class="card"><div class="tag">BLOX FRUITS</div><h3>Game Items</h3><p>Browse available Blox Fruits items and account services.</p><div class="price">Contact for price</div><button class="btn" onclick="order('Blox Fruits item')">ORDER NOW</button></article>
+<article class="card"><div class="tag">ROBLOX</div><h3>Robux</h3><p>Ask the admin for current Robux packages and availability.</p><div class="price">Contact for price</div><button class="btn" onclick="order('Robux')">ORDER NOW</button></article>
+<article class="card"><div class="tag">SPECIAL</div><h3>Other Services</h3><p>Need something else? Send your request to our admin.</p><div class="price">Contact for price</div><button class="btn" onclick="order('Other service')">ORDER NOW</button></article>
+</div></section>
+<section class="panel"><h2>How to Order</h2><div class="steps"><div class="step"><b>01 · Choose</b><span>Select the item you want.</span></div><div class="step"><b>02 · Confirm</b><span>Contact admin to confirm stock and payment details.</span></div><div class="step"><b>03 · Pay</b><span>Follow the payment instructions from admin.</span></div><div class="step"><b>04 · Send receipt</b><span>Send your receipt and order details in Telegram.</span></div></div></section>
+<section class="panel"><h2>Need help?</h2><p class="note">Tap below to open the BLOX HAVEN admin chat. You can send your order details and attach your payment receipt there.</p><a class="btn" href="https://t.me/BloxhavenAdmin_Team" target="_blank" rel="noopener">CONTACT ADMIN ON TELEGRAM</a></section>
+</main>
+<footer>© 2026 BLOX HAVEN · ROBLOX MARKETPLACE</footer>
+<div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeOrder()" aria-label="Close">×</button><div class="tag">NEW ORDER</div><h2 id="itemTitle">Order item</h2><label for="buyer">Your Roblox / Telegram name</label><input id="buyer" placeholder="Enter your name"><label for="details">Order details</label><input id="details" placeholder="Tell us what you need"><p class="note">This opens Telegram with your order message. You must press Send yourself and attach your payment screenshot in Telegram.</p><div class="actions"><button class="btn" onclick="sendOrder()">CONTINUE TO ADMIN</button><button class="btn secondary" onclick="closeOrder()">CANCEL</button></div></div></div>
+<script>
+let selected='';function order(item){selected=item;document.getElementById('itemTitle').textContent='Order: '+item;document.getElementById('modal').classList.add('show')}
+function closeOrder(){document.getElementById('modal').classList.remove('show')}
+function sendOrder(){const buyer=document.getElementById('buyer').value.trim();const details=document.getElementById('details').value.trim();if(!buyer){alert('Please enter your name first.');return}const msg='Hello BLOX HAVEN Admin!%0AItem: '+encodeURIComponent(selected)+'%0AName: '+encodeURIComponent(buyer)+'%0ADetails: '+encodeURIComponent(details||'Please provide details.');window.open('https://t.me/BloxhavenAdmin_Team?text='+msg,'_blank');closeOrder()}
+</script>
+</body></html>
